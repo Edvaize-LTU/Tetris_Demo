@@ -1,0 +1,37 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background-color: #14171f;
+    color: #fff;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 28px);
+    grid-template-rows: repeat(20, 28px);
+    border: 2px solid #525866;
+    background-color: #101218;
+}
+
+.cell {
+    border: 1px solid #292d38;
+}
+
+.cell.filled {
+    background-color: #a855f7;
+    border-color: #c084fc;
+}
