@@ -1,4 +1,5 @@
-import { socket } from "./network.js";
+import { requestStartGame } from "./network.js";
+import { initUI } from "./ui.js";
 import { createBoard, renderBoard } from "./render.js";
 
 const ROWS = 20;
@@ -18,3 +19,7 @@ board[6][4] = 1;
 board[6][5] = 1;
 
 renderBoard(board);
+
+initUI(() => {
+    requestStartGame(1);
+});

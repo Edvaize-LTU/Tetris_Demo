@@ -15,6 +15,11 @@ io.on("connection", (socket) => {
         message: "Welcome to Tetris!",
         playerId: socket.id
     });
+
+    socket.on("startGame", (data) => {
+        console.log("Player", socket.id,
+            "requested a game at difficulty", data.difficulty);
+    });
 });
 
 server.listen(3000, () => {

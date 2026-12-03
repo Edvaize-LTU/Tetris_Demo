@@ -1,4 +1,4 @@
-export const socket = io();
+const socket = io();
 
 socket.on("connect", () => {
     console.log("Connected to server:", socket.id);
@@ -12,3 +12,9 @@ socket.on("welcome", (data) => {
     console.log(data.message);
     console.log(data.playerId);
 });
+
+export function requestStartGame(difficulty) {
+    socket.emit("startGame", {
+        difficulty: difficulty
+    });
+}
