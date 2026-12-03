@@ -1,0 +1,20 @@
+{
+  "name": "tetris_demo",
+  "version": "1.0.0",
+  "description": "A demo of tetris built with socket.io and web development.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@ltu.github.com:Edvaize-LTU/Tetris_Demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
