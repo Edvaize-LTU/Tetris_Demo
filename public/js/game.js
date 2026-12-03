@@ -1,3 +1,4 @@
+import { socket } from "./network.js";
 import { createBoard, renderBoard } from "./render.js";
 
 const ROWS = 20;
