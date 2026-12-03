@@ -1,6 +1,6 @@
 let socket;
 
-export function initNetwork() {
+export function initNetwork(onBoardUpdate) {
     socket = io();
 
     socket.on("connect", () => {
@@ -14,6 +14,11 @@ export function initNetwork() {
     socket.on("welcome", (data) => {
         console.log(data.message);
         console.log(data.playerId);
+    });
+
+    socket.on("boardUpdate", (board) => {
+        console.log("Received board update:", board);
+        onBoardUpdate(board);
     });
 }
 
