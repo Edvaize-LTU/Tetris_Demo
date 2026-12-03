@@ -1,17 +1,21 @@
-const socket = io();
+let socket;
 
-socket.on("connect", () => {
-    console.log("Connected to server:", socket.id);
-});
+export function initNetwork() {
+    socket = io();
 
-socket.on("disconnect", () => {
-    console.log("Disconnected from server:", socket.id);
-});
+    socket.on("connect", () => {
+        console.log("Connected to server:", socket.id);
+    });
 
-socket.on("welcome", (data) => {
-    console.log(data.message);
-    console.log(data.playerId);
-});
+    socket.on("disconnect", () => {
+        console.log("Disconnected from server:", socket.id);
+    });
+
+    socket.on("welcome", (data) => {
+        console.log(data.message);
+        console.log(data.playerId);
+    });
+}
 
 export function requestStartGame(difficulty) {
     socket.emit("startGame", {
