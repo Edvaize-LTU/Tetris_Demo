@@ -7,3 +7,8 @@ socket.on("connect", () => {
 socket.on("disconnect", () => {
     console.log("Disconnected from server:", socket.id);
 });
+
+socket.on("welcome", (data) => {
+    console.log(data.message);
+    console.log(data.playerId);
+});

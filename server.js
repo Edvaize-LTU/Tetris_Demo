@@ -10,6 +10,11 @@ app.use(express.static("public"));
 
 io.on("connection", (socket) => {
     console.log("Client connected:", socket.id);
+
+    socket.emit("welcome", {
+        message: "Welcome to Tetris!",
+        playerId: socket.id
+    });
 });
 
 server.listen(3000, () => {
