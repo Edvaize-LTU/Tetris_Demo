@@ -19,7 +19,7 @@ board[6][4] = 1;
 board[6][5] = 1;
 
 renderBoard(board);
-
+initNetwork();
 initUI(() => {
     requestStartGame(1);
 });

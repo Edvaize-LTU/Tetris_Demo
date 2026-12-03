@@ -14,7 +14,15 @@ body {
     min-height: 100vh;
 }
 
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
 h1 {
+    margin: 0;
     text-align: center;
     letter-spacing: 4px;
 }
@@ -37,6 +45,23 @@ h1 {
 }
 
 #startButton {
-    background-color: #d7e0e0;
-    border-color: #cbd7d7;
+    background-color: #a855f7;
+    color: white;
+    border: 1px solid #cbd7d7;
+    border-radius: 6px;
+
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+#startButton:hover {
+    background-color: #9333ea;
+}
+
+#startButton:active {
+    background-color: #7e22ce;
 }
