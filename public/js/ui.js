@@ -6,4 +6,3 @@ export function initUI(onStartGame) {
         onStartGame();
     });
 }
-

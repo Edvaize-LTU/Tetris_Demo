@@ -41,3 +41,8 @@ export function requestCellClick(row, col) {
     getSocket().emit("cellClick", { row, col });
     console.log("Sent cell click request:", { row, col });
 }
+
+export function requestMovement(direction) {
+    getSocket().emit("movePiece", { direction });
+    console.log("Sent movement request:", { direction });
+}

@@ -52,6 +52,16 @@ io.on("connection", (socket) => {
 
         io.emit("boardUpdate", game.getBoardSnapshot());
     });
+
+    socket.on("movePiece", (data) => {
+        if (!data) return;
+        const { direction } = data;
+        if (game.movePiece(direction)) {
+            console.log("Player", socket.id,
+                "moved piece", direction);
+            io.emit("boardUpdate", game.getBoardSnapshot());
+        }
+    });
 });
 
 server.listen(3000, () => {

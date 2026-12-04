@@ -1,4 +1,24 @@
-export function initInput(onCellClick) {
+export function initInput(onCellClick, onMovement) {
+    document.addEventListener("keydown", (event) => {
+        switch (event.key) {
+            case "ArrowLeft":
+                event.preventDefault();
+                onMovement("left");
+                break;
+            case "ArrowRight":
+                event.preventDefault();
+                onMovement("right");
+                break;
+            case "ArrowDown":
+                event.preventDefault();
+                onMovement("down");
+                break;
+            default:
+                break;
+        }
+    });
+
+
     const boardElement = document.getElementById("board");
 
     boardElement.addEventListener("click", (event) => {
