@@ -7,6 +7,8 @@ export function createBoard(rows, cols) {
             const cell = document.createElement("div");
 
             cell.classList.add("cell");
+            cell.dataset.row = row;
+            cell.dataset.col = col;
 
             boardElement.appendChild(cell);
         }

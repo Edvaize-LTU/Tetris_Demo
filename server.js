@@ -36,6 +36,13 @@ io.on("connection", (socket) => {
         console.log("Player", socket.id,
             "requested a game at difficulty", data.difficulty);
     });
+
+    socket.on("cellClick", (data) => {
+        console.log("Player", socket.id,
+            "clicked cell at row", data.row, "col", data.col);
+        board[data.row][data.col] = 1 - board[data.row][data.col];
+        io.emit("boardUpdate", board);
+    });
 });
 
 server.listen(3000, () => {

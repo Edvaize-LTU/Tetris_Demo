@@ -27,3 +27,10 @@ export function requestStartGame(difficulty) {
         difficulty: difficulty
     });
 }
+
+export function requestCellClick(row, col) {
+    socket.emit("cellClick", {
+        row: row,
+        col: col
+    });
+}
