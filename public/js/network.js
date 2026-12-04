@@ -1,6 +1,6 @@
 let socket;
 
-function getsocket() {
+function getSocket() {
     if (!socket) {
         throw new Error("Network not initialized");
     }
@@ -19,7 +19,7 @@ export function initNetwork(onBoardUpdate) {
     });
 
     socket.on("disconnect", (reason) => {
-        console.log("Disconnected from server:", socket.id, reason);
+        console.log("Disconnected from server:", reason);
     });
 
     socket.on("welcome", (data) => {
@@ -34,10 +34,10 @@ export function initNetwork(onBoardUpdate) {
 }
 
 export function requestStartGame(difficulty) {
-    getsocket().emit("startGame", { difficulty });
+    getSocket().emit("startGame", { difficulty });
 }
 
 export function requestCellClick(row, col) {
-    getsocket().emit("cellClick", { row, col });
+    getSocket().emit("cellClick", { row, col });
     console.log("Sent cell click request:", { row, col });
 }

@@ -33,6 +33,15 @@ io.on("connection", (socket) => {
     socket.emit("boardUpdate", board);
 
     socket.on("startGame", (data) => {
+        if (!data) return;
+
+        const { difficulty } = data;
+        if (!Number.isInteger(difficulty)
+            || difficulty < 1 || difficulty > 3) {
+            console.error("Invalid difficulty level");
+            return;
+        }
+
         console.log("Player", socket.id,
             "requested a game at difficulty", data.difficulty);
     });
@@ -52,8 +61,10 @@ io.on("connection", (socket) => {
         }
 
         console.log("Player", socket.id,
-            "clicked cell at row", data.row, "col", data.col);
-        board[data.row][data.col] = 1 - board[data.row][data.col];
+            "clicked cell at row", row, "col", col);
+
+        board[row][col] = 1 - board[row][col];
+
         io.emit("boardUpdate", board);
     });
 });
