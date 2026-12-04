@@ -1,4 +1,4 @@
-const { PieceType, getRandomPiece } = require("./pieces.js");
+const { PieceType, getRandomPiece, rotateShape } = require("./pieces.js");
 
 class TetrisGame {
     #board;
@@ -51,6 +51,19 @@ class TetrisGame {
 
         this.#activePiece = movedPiece;
         return true;
+    }
+
+    rotatePiece() {
+        if (!this.#activePiece) return false; // No active piece to rotate
+
+        const rotatedPiece = { ...this.#activePiece };
+        rotatedPiece.shape = rotateShape(rotatedPiece.shape);
+
+        if (!this.#canPlacePiece(rotatedPiece)) {
+            return false; // Rotation not possible due to collision or out of bounds
+        }
+        this.#activePiece = rotatedPiece;
+        return true; // Rotation successful
     }
 
     tick() {

@@ -1,4 +1,4 @@
-export function initInput(onMovement) {
+export function initInput(onMovement, onRotation) {
     document.addEventListener("keydown", (event) => {
         switch (event.key) {
             case "ArrowLeft":
@@ -12,6 +12,11 @@ export function initInput(onMovement) {
             case "ArrowDown":
                 event.preventDefault();
                 onMovement("down");
+                break;
+            case "ArrowUp":
+                event.preventDefault();
+                if (!event.repeat) // Prevent continuous rotation when holding the key
+                    onRotation();
                 break;
         }
     });

@@ -14,4 +14,4 @@ initUI(() => {
     requestStartGame(1);
 });
 
-initInput(requestMovement);
+initInput(requestMovement, requestRotation);

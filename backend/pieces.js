@@ -63,14 +63,29 @@ const PIECES = [
 function getRandomPiece() {
     const index = Math.floor(Math.random() * PIECES.length);
     const piece = PIECES[index];
-    
+
     return {
         type: piece.type,
         shape: piece.shape.map(row => [...row]) // Deep copy to avoid mutation
     };
 }
 
+function rotateShape(shape) {
+    const rows = shape.length;
+    const height = shape[0].length;
+    const rotated = Array.from({ length: height }, () => Array(rows).fill(0));
+
+    for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < height; col++) {
+            rotated[col][rows - 1 - row] = shape[row][col];
+        }
+    }
+
+    return rotated;
+}
+
 module.exports = {
     PieceType,
-    getRandomPiece
+    getRandomPiece,
+    rotateShape
 }

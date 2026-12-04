@@ -68,6 +68,13 @@ io.on("connection", (socket) => {
             io.emit("boardUpdate", game.getBoardSnapshot());
         }
     });
+
+    socket.on("rotatePiece", () => {
+        if (game.rotatePiece()) {
+            console.log("Player", socket.id, "rotated piece");
+            io.emit("boardUpdate", game.getBoardSnapshot());
+        }
+    });
 });
 
 server.listen(3000, () => {

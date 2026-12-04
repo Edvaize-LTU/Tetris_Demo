@@ -45,3 +45,8 @@ export function requestMovement(direction) {
     getSocket().emit("movePiece", { direction });
     console.log("Sent movement request:", { direction });
 }
+
+export function requestRotation() {
+    getSocket().emit("rotatePiece");
+    console.log("Sent rotation request");
+}
