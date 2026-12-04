@@ -53,16 +53,6 @@ class TetrisGame {
         return true;
     }
 
-    //TODO: Redundant?
-    toggleCell(row, col) {
-        if (!this.#isInBoard(row, col))
-            return false; // Invalid coordinates
-
-        this.#board[row][col] = 1 - this.#board[row][col];
-
-        return true; // Indicate that the cell was successfully toggled
-    }
-
     tick() {
         if (this.#gameOver) return false;
         if (!this.movePiece("down")) {
@@ -92,7 +82,7 @@ class TetrisGame {
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] === PieceType.EMPTY) continue;
+                if (shape[shapeRow][shapeCol] === 0) continue;
 
                 const boardRow = row + shapeRow;
                 const boardCol = col + shapeCol;
@@ -120,7 +110,6 @@ class TetrisGame {
             return;
         }
         this.#activePiece = piece; // Spawned a new piece successfully
-        return;
     }
 
     #placePiece() {
@@ -132,7 +121,7 @@ class TetrisGame {
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] !== PieceType.EMPTY) {
+                if (shape[shapeRow][shapeCol] !== 0) {
                     board[row + shapeRow][col + shapeCol] = piece.type;
                 }
             }
