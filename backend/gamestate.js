@@ -50,7 +50,6 @@ class TetrisGame {
         }
 
         if (!this.#canPlacePiece(row, col)) {
-            console.error("Cannot move piece to", { row, col });
             return false;
         }
 
@@ -61,14 +60,8 @@ class TetrisGame {
 
     //TODO: Remove?
     toggleCell(row, col) {
-        if (
-            !Number.isInteger(row) ||
-            !Number.isInteger(col) ||
-            row < 0 || row >= this.#board.length ||
-            col < 0 || col >= this.#board[0].length
-        ) {
+        if (!this.#isInBoard(row, col))
             return false; // Invalid coordinates
-        }
 
         this.#board[row][col] = 1 - this.#board[row][col];
 
@@ -76,15 +69,12 @@ class TetrisGame {
     }
 
     #isInBoard(row, col) {
-        if (
-            !Number.isInteger(row) ||
-            !Number.isInteger(col) ||
-            row < 0 || row >= this.#board.length ||
-            col < 0 || col >= this.#board[0].length
-        ) {
-            return false; // Invalid coordinates
-        }
-        return true; // Valid coordinates
+        return (
+            Number.isInteger(row) &&
+            Number.isInteger(col) &&
+            row >= 0 && row < this.#board.length &&
+            col >= 0 && col < this.#board[0].length
+        );
     }
 
 
@@ -108,7 +98,7 @@ class TetrisGame {
             }
         }
 
-        return true; // Placeholder for actual collision detection logic
+        return true; // The piece can be placed at the specified position
     }
 }
 

@@ -13,8 +13,6 @@ export function initInput(onCellClick, onMovement) {
                 event.preventDefault();
                 onMovement("down");
                 break;
-            default:
-                break;
         }
     });
 

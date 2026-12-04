@@ -27,6 +27,7 @@ io.on("connection", (socket) => {
         if (!data) return;
 
         const { difficulty } = data;
+        
         if (!Number.isInteger(difficulty)
             || difficulty < 1 || difficulty > 3) {
             console.error("Invalid difficulty level");
@@ -34,7 +35,7 @@ io.on("connection", (socket) => {
         }
 
         console.log("Player", socket.id,
-            "requested a game at difficulty", data.difficulty);
+            "requested a game at difficulty", difficulty);
     });
 
     socket.on("cellClick", (data) => {
@@ -56,6 +57,7 @@ io.on("connection", (socket) => {
     socket.on("movePiece", (data) => {
         if (!data) return;
         const { direction } = data;
+
         if (game.movePiece(direction)) {
             console.log("Player", socket.id,
                 "moved piece", direction);
