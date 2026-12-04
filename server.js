@@ -58,22 +58,6 @@ io.on("connection", (socket) => {
         }, 500);
     });
 
-    socket.on("cellClick", (data) => {
-        // Validate the received data
-        if (!data) return;
-        const { row, col } = data;
-
-        if (!game.toggleCell(row, col)) {
-            console.error("Invalid cell coordinates");
-            return;
-        }
-
-        console.log("Player", socket.id,
-            "clicked cell at row", row, "col", col);
-
-        io.emit("boardUpdate", game.getBoardSnapshot());
-    });
-
     socket.on("movePiece", (data) => {
         if (!data) return;
         const { direction } = data;

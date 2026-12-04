@@ -1,4 +1,4 @@
-import { initNetwork, requestStartGame, requestCellClick, requestMovement } from "./network.js";
+import { initNetwork, requestStartGame, requestMovement } from "./network.js";
 import { initUI } from "./ui.js";
 import { createBoard, renderBoard } from "./render.js";
 import { initInput } from "./input.js";
@@ -14,4 +14,4 @@ initUI(() => {
     requestStartGame(1);
 });
 
-initInput(requestCellClick, requestMovement);
+initInput(requestMovement);
