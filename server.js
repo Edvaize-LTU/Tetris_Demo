@@ -26,6 +26,7 @@ io.on("connection", (socket) => {
     socket.emit("boardUpdate", game.getBoardSnapshot());
 
     socket.emit("statusUpdate", game.status);
+    console.log("Game Status:", game.status);
 
     socket.on("startGame", (data) => {
         if (gameTimer !== null) return;
@@ -45,6 +46,8 @@ io.on("connection", (socket) => {
         if (!game.start()) return;
         io.emit("boardUpdate", game.getBoardSnapshot());
         io.emit("statusUpdate", game.status);
+        console.log("Game Status:", game.status);
+
 
         gameTimer = setInterval(() => {
             if (game.tick()) {
@@ -55,9 +58,9 @@ io.on("connection", (socket) => {
                 clearInterval(gameTimer);
                 gameTimer = null;
 
-                console.log("Game over");
-
                 io.emit("statusUpdate", game.status);
+                console.log("Game Status:", game.status);
+
             }
         }, 500);
     });
@@ -67,17 +70,13 @@ io.on("connection", (socket) => {
         const { direction } = data;
 
         if (game.movePiece(direction)) {
-            console.log("Player", socket.id,
-                "moved piece", direction);
             io.emit("boardUpdate", game.getBoardSnapshot());
         }
     });
 
     socket.on("rotatePiece", () => {
-        if (game.rotatePiece()) {
-            console.log("Player", socket.id, "rotated piece");
+        if (game.rotatePiece())
             io.emit("boardUpdate", game.getBoardSnapshot());
-        }
     });
 });
 
