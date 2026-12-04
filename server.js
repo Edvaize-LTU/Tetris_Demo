@@ -1,6 +1,7 @@
 const express = require('express');
 const { createServer } = require("node:http");
 const { Server } = require("socket.io");
+const TetrisGame = require("./backend/gamestate.js");
 
 const app = express();
 const server = createServer(app);
@@ -10,17 +11,13 @@ app.use(express.static("public"));
 
 const ROWS = 20;
 const COLS = 10;
+const game = new TetrisGame(ROWS, COLS);
 
 //Logical board representation initialization
 const board = Array.from(
     { length: ROWS },
     () => Array(COLS).fill(0)
 );
-
-board[7][4] = 1;
-board[6][3] = 1;
-board[6][4] = 1;
-board[6][5] = 1;
 
 io.on("connection", (socket) => {
     console.log("Client connected:", socket.id);
@@ -30,7 +27,7 @@ io.on("connection", (socket) => {
         playerId: socket.id
     });
 
-    socket.emit("boardUpdate", board);
+    socket.emit("boardUpdate", game.getBoard());
 
     socket.on("startGame", (data) => {
         if (!data) return;
@@ -50,12 +47,8 @@ io.on("connection", (socket) => {
         // Validate the received data
         if (!data) return;
         const { row, col } = data;
-        if (
-            !Number.isInteger(row) ||
-            !Number.isInteger(col) ||
-            row < 0 || row >= ROWS ||
-            col < 0 || col >= COLS
-        ) {
+
+        if (!game.toggleCell(row, col)) {
             console.error("Invalid cell coordinates");
             return;
         }
@@ -63,9 +56,7 @@ io.on("connection", (socket) => {
         console.log("Player", socket.id,
             "clicked cell at row", row, "col", col);
 
-        board[row][col] = 1 - board[row][col];
-
-        io.emit("boardUpdate", board);
+        io.emit("boardUpdate", game.getBoard());
     });
 });
 
