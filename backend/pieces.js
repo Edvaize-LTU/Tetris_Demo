@@ -72,11 +72,11 @@ function getRandomPiece() {
 
 function rotateShape(shape) {
     const rows = shape.length;
-    const height = shape[0].length;
-    const rotated = Array.from({ length: height }, () => Array(rows).fill(0));
+    const cols = shape[0].length;
+    const rotated = Array.from({ length: cols }, () => Array(rows).fill(0));
 
     for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < height; col++) {
+        for (let col = 0; col < cols; col++) {
             rotated[col][rows - 1 - row] = shape[row][col];
         }
     }

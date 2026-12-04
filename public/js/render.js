@@ -1,5 +1,3 @@
-const { PieceType } = require("./pieces.js");
-
 const boardElement = document.getElementById("board");
 
 //Create the HTML elements for the board
@@ -9,7 +7,7 @@ export function createBoard(rows, cols) {
             const cell = document.createElement("div");
 
             cell.classList.add("cell");
-            cell.dataset.type = PieceType.EMPTY; // Initialize with empty type
+            cell.dataset.type = 0; // Initialize with empty type
 
             boardElement.appendChild(cell);
         }

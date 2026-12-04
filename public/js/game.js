@@ -1,4 +1,4 @@
-import { initNetwork, requestStartGame, requestMovement } from "./network.js";
+import { initNetwork, requestStartGame, requestMovement, requestRotation } from "./network.js";
 import { initUI } from "./ui.js";
 import { createBoard, renderBoard } from "./render.js";
 import { initInput } from "./input.js";
