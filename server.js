@@ -13,6 +13,8 @@ const ROWS = 20;
 const COLS = 10;
 const game = new TetrisGame(ROWS, COLS);
 
+let gameTimer = null;
+
 io.on("connection", (socket) => {
     console.log("Client connected:", socket.id);
 
@@ -24,10 +26,11 @@ io.on("connection", (socket) => {
     socket.emit("boardUpdate", game.getBoardSnapshot());
 
     socket.on("startGame", (data) => {
+        if (gameTimer !== null) return;
         if (!data) return;
 
         const { difficulty } = data;
-        
+
         if (!Number.isInteger(difficulty)
             || difficulty < 1 || difficulty > 3) {
             console.error("Invalid difficulty level");
@@ -36,6 +39,23 @@ io.on("connection", (socket) => {
 
         console.log("Player", socket.id,
             "requested a game at difficulty", difficulty);
+
+        game.reset();
+        io.emit("boardUpdate", game.getBoardSnapshot());
+
+        gameTimer = setInterval(() => {
+            if (game.tick()) {
+                io.emit("boardUpdate", game.getBoardSnapshot());
+            }
+
+            if (game.gameOver) {
+                clearInterval(gameTimer);
+                gameTimer = null;
+                console.log("Game over for player", socket.id);
+
+                io.emit("gameOver");
+            }
+        }, 500);
     });
 
     socket.on("cellClick", (data) => {

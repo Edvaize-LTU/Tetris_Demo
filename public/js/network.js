@@ -31,6 +31,12 @@ export function initNetwork(onBoardUpdate) {
         console.log("Received board update:", board);
         onBoardUpdate(board);
     });
+
+    socket.on("gameOver", () => {
+        console.log("Game over received from server");
+        // TODO: Implement game over handling
+        // onBoardUpdate(null); // Indicate game over to the UI
+    });
 }
 
 export function requestStartGame(difficulty) {

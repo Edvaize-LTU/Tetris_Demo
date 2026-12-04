@@ -1,24 +1,23 @@
 class TetrisGame {
     #board;
     #activePiece;
+    #gameOver = false;
 
     constructor(rows, cols) {
         this.#board = Array.from(
             {length: rows},
             () => Array(cols).fill(0)
         );
-        this.#activePiece = {
-            row: 5,
-            col: 3,
-            shape: [
-                [0, 1, 0],
-                [1, 1, 1]
-            ]
-        }
+        this.#spawnPiece();
+    }
+
+    get gameOver() {
+        return this.#gameOver;
     }
 
     getBoardSnapshot() {
         const snapshot = this.#board.map(row => [...row]);
+        if (!this.#activePiece) return snapshot;
 
         const { row, col, shape } = this.#activePiece;
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
@@ -32,6 +31,8 @@ class TetrisGame {
     }
 
     movePiece(direction) {
+        if (!this.#activePiece) return false;
+
         let { row, col } = this.#activePiece;
 
         switch (direction) {
@@ -49,7 +50,7 @@ class TetrisGame {
                 return false;
         }
 
-        if (!this.#canPlacePiece(row, col)) {
+        if (!this.#canPlacePiece(row, col, this.#activePiece)) {
             return false;
         }
 
@@ -58,7 +59,7 @@ class TetrisGame {
         return true;
     }
 
-    //TODO: Remove?
+    //TODO: Redundant?
     toggleCell(row, col) {
         if (!this.#isInBoard(row, col))
             return false; // Invalid coordinates
@@ -66,6 +67,29 @@ class TetrisGame {
         this.#board[row][col] = 1 - this.#board[row][col];
 
         return true; // Indicate that the cell was successfully toggled
+    }
+
+    tick() {
+        if (this.#gameOver) return false;
+        if (!this.movePiece("down")) {
+            this.#placePiece();
+            if (!this.#spawnPiece()) {
+                this.#gameOver = true;
+                return true; // Game over
+            }
+        }
+        return true; // Game continues
+    }
+
+    reset() {
+        this.#board = Array.from(
+            {length: this.#board.length},
+            () => Array(this.#board[0].length).fill(0)
+        );
+
+        this.#activePiece = null;
+        this.#gameOver = false;
+        this.#spawnPiece();
     }
 
     #isInBoard(row, col) {
@@ -77,10 +101,8 @@ class TetrisGame {
         );
     }
 
-
-
-    #canPlacePiece(row, col) {
-        const { shape } = this.#activePiece;
+    #canPlacePiece(row, col, piece) {
+        const { shape } = piece;
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
@@ -99,6 +121,38 @@ class TetrisGame {
         }
 
         return true; // The piece can be placed at the specified position
+    }
+
+    #spawnPiece() {
+        const row = 0;
+        const col = Math.floor(this.#board[0].length / 2) - 1;
+        const piece = {
+            row: row,
+            col: col,
+            shape: [
+                [0, 1, 0],
+                [1, 1, 1]
+            ]
+        };
+        
+        if (!this.#canPlacePiece(row, col, piece)) {
+            this.#activePiece = null;
+            return false; // Game over
+        }
+        this.#activePiece = piece;
+        return true; // Piece spawned successfully
+    }
+
+    #placePiece() {
+        const { row, col, shape } = this.#activePiece;
+
+        for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
+            for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
+                if (shape[shapeRow][shapeCol] === 1) {
+                    this.#board[row + shapeRow][col + shapeCol] = 1;
+                }
+            }
+        }
     }
 }
 
