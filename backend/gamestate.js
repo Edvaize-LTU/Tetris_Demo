@@ -1,21 +1,33 @@
 class TetrisGame {
     #board;
+    #activePiece;
 
     constructor(rows, cols) {
         this.#board = Array.from(
             {length: rows},
             () => Array(cols).fill(0)
         );
-
-        //Temporary test data to visualize the board
-        this.#board[7][4] = 1;
-        this.#board[6][3] = 1;
-        this.#board[6][4] = 1;
-        this.#board[6][5] = 1;
+        this.#activePiece = {
+            row: 5,
+            col: 3,
+            shape: [
+                [0, 1, 0],
+                [1, 1, 1]
+            ]
+        }
     }
 
     getBoard() {
-        return this.#board.map(row => [...row]);
+        const snapshot = this.#board.map(row => [...row]);
+
+        const { row, col, shape } = this.#activePiece;
+        for (let i = 0; i < shape.length; i++) {
+            for (let j = 0; j < shape[i].length; j++) {
+                snapshot[row + i][col + j] = (shape[i][j] === 1) ? 1 : 0;
+            }
+        }
+
+        return snapshot;
     }
 
     toggleCell(row, col) {
