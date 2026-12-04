@@ -71,6 +71,7 @@ class TetrisGame {
         if (this.#gameOver) return false;
         if (!this.movePiece("down")) {
             this.#placePiece();
+            this.#clearFullRows();
             this.#spawnPiece();
         }
         return true;
@@ -141,6 +142,24 @@ class TetrisGame {
                 }
             }
         }
+    }
+
+    #clearFullRows() {
+        let rowsCleared = 0;
+        const ROWS = this.#board.length;
+        const COLS = this.#board[0].length;
+
+        let filteredBoard = this.#board.filter(row => row.some(cell => cell === PieceType.EMPTY));
+
+        rowsCleared = ROWS - filteredBoard.length;
+
+        for (let i = 0; i < rowsCleared; i++) {
+            filteredBoard.unshift(Array(COLS).fill(PieceType.EMPTY));
+        }
+
+        this.#board = filteredBoard;
+
+        return rowsCleared;
     }
 }
 
