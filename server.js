@@ -25,6 +25,8 @@ io.on("connection", (socket) => {
 
     socket.emit("boardUpdate", game.getBoardSnapshot());
 
+    socket.emit("statusUpdate", game.status);
+
     socket.on("startGame", (data) => {
         if (gameTimer !== null) return;
         if (!data) return;
@@ -40,7 +42,7 @@ io.on("connection", (socket) => {
         console.log("Player", socket.id,
             "requested a game at difficulty", difficulty);
 
-        game.reset();
+        if (!game.start()) return;
         io.emit("boardUpdate", game.getBoardSnapshot());
 
         gameTimer = setInterval(() => {

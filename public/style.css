@@ -75,6 +75,13 @@ h1 {
     transition: background-color 0.15s;
 }
 
+#startButton:disabled {
+    background-color: #45404e;
+    border-color: #525866;
+    color: #a1a1aa;
+    cursor: not-allowed;
+}
+
 #startButton:hover {
     background-color: #9333ea;
 }

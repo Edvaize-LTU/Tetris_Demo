@@ -1,21 +1,30 @@
 const { PieceType, PieceBag, rotateShape } = require("./pieces.js");
 
+const GameStatus = Object.freeze({
+    IDLE: "idle",
+    RUNNING: "running",
+    GAME_OVER: "gameOver"
+});
+
 class TetrisGame {
     #board;
-    #activePiece;
+    #activePiece = null;
     #pieceBag = new PieceBag();
-    #gameOver = false;
+    #status = GameStatus.IDLE;
 
     constructor(rows, cols) {
         this.#board = Array.from(
             {length: rows},
             () => Array(cols).fill(PieceType.EMPTY)
         );
-        this.#spawnPiece();
     }
 
     get gameOver() {
-        return this.#gameOver;
+        return this.#status === GameStatus.GAME_OVER;
+    }
+
+    get isRunning() {
+        return this.#status === GameStatus.RUNNING;
     }
 
     getBoardSnapshot() {
@@ -27,6 +36,7 @@ class TetrisGame {
     }
 
     movePiece(direction) {
+        if (!this.isRunning) return false;
         if (!this.#activePiece) return false;
 
         const movedPiece = { ...this.#activePiece }; // Shallow copy fine for movement since we only change row/col
@@ -55,6 +65,7 @@ class TetrisGame {
     }
 
     rotatePiece() {
+        if (!this.isRunning) return false;
         if (!this.#activePiece) return false; // No active piece to rotate
 
         const rotatedPiece = { ...this.#activePiece };
@@ -68,7 +79,7 @@ class TetrisGame {
     }
 
     tick() {
-        if (this.#gameOver) return false;
+        if (!this.isRunning) return false;
         if (!this.movePiece("down")) {
             this.#placePiece();
             this.#clearFullRows();
@@ -77,11 +88,18 @@ class TetrisGame {
         return true;
     }
 
-    reset() {
+    start() {
+        if (this.isRunning) {
+            return false;
+        }
+
         this.#board.forEach(row => row.fill(PieceType.EMPTY));
-        this.#gameOver = false;
         this.#pieceBag.reset();
+
+        this.#status = GameStatus.RUNNING;
         this.#spawnPiece();
+
+        return true;
     }
 
     #isInBoard(row, col) {
@@ -122,7 +140,7 @@ class TetrisGame {
         
         if (!this.#canPlacePiece(piece)) {
             this.#activePiece = null;
-            this.#gameOver = true;
+            this.#status = GameStatus.GAME_OVER;
             return;
         }
         this.#activePiece = piece; // Spawned a new piece successfully

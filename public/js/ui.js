@@ -6,3 +6,22 @@ export function initUI(onStartGame) {
         onStartGame();
     });
 }
+
+export function updateButtonStatus(status) {
+    const startButton = document.getElementById("startButton");
+
+    switch (status) {
+        case "idle":
+            startButton.disabled = false;
+            startButton.textContent = "Start";
+            break;
+        case "running":
+            startButton.disabled = true;
+            startButton.textContent = "Playing...";
+            break;
+        case "gameOver":
+            startButton.disabled = false;
+            startButton.textContent = "Play again";
+            break;
+    }
+}

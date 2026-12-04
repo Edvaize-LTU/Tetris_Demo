@@ -7,7 +7,7 @@ function getSocket() {
     return socket;
 }
 
-export function initNetwork(onBoardUpdate) {
+export function initNetwork(onBoardUpdate, onStatusUpdate) {
     if (socket) {
         throw new Error("Network already initialized");
     }
@@ -31,6 +31,10 @@ export function initNetwork(onBoardUpdate) {
         console.log("Received board update:", board);
         onBoardUpdate(board);
     });
+
+    socket.on("statusUpdate", (status) => {
+        onStatusUpdate(status);
+    })
 
     socket.on("gameOver", () => {
         console.log("Game over received from server");
