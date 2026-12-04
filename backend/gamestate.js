@@ -23,7 +23,8 @@ class TetrisGame {
         const { row, col, shape } = this.#activePiece;
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                snapshot[row + shapeRow][col + shapeCol] = (shape[shapeRow][shapeCol] === 1) ? 1 : snapshot[row + shapeRow][col + shapeCol];
+                if (shape[shapeRow][shapeCol] === 1)
+                    snapshot[row + shapeRow][col + shapeCol] = 1;
             }
         }
 
