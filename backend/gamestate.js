@@ -26,27 +26,28 @@ class TetrisGame {
     movePiece(direction) {
         if (!this.#activePiece) return false;
 
-        const newPosition = { ...this.#activePiece };
+        const movedPiece = { ...this.#activePiece }; // Shallow copy fine for movement since we only change row/col
+
         switch (direction) {
             case "left":
-                newPosition.col--;
+                movedPiece.col--;
                 break;
             case "right":
-                newPosition.col++;
+                movedPiece.col++;
                 break;
             case "down":
-                newPosition.row++;
+                movedPiece.row++;
                 break;
             default:
                 console.error("Invalid direction:", direction);
                 return false;
         }
 
-        if (!this.#canPlacePiece(newPosition)) {
+        if (!this.#canPlacePiece(movedPiece)) {
             return false;
         }
 
-        this.#activePiece = newPosition;
+        this.#activePiece = movedPiece;
         return true;
     }
 
@@ -66,12 +67,11 @@ class TetrisGame {
             this.#placePiece();
             this.#spawnPiece();
         }
-        return true; // Game continues
+        return true;
     }
 
     reset() {
         this.#board.forEach(row => row.fill(0));
-        this.#activePiece = null;
         this.#gameOver = false;
         this.#spawnPiece();
     }
@@ -122,10 +122,10 @@ class TetrisGame {
         if (!this.#canPlacePiece(piece)) {
             this.#activePiece = null;
             this.#gameOver = true;
-            return false; // Game over
+            return;
         }
-        this.#activePiece = piece;
-        return true; // Piece spawned successfully
+        this.#activePiece = piece; // Spawned a new piece successfully
+        return;
     }
 
     #placePiece() {
