@@ -1,4 +1,4 @@
-export function initInput(onCellClick, onMovement) {
+export function initInput(onMovement) {
     document.addEventListener("keydown", (event) => {
         switch (event.key) {
             case "ArrowLeft":

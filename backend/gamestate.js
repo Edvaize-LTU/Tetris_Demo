@@ -1,4 +1,4 @@
-const { getRandomPiece } = require("./pieces.js");
+const { PieceType, getRandomPiece } = require("./pieces.js");
 
 class TetrisGame {
     #board;
@@ -8,7 +8,7 @@ class TetrisGame {
     constructor(rows, cols) {
         this.#board = Array.from(
             {length: rows},
-            () => Array(cols).fill(0)
+            () => Array(cols).fill(PieceType.EMPTY)
         );
         this.#spawnPiece();
     }
@@ -73,7 +73,7 @@ class TetrisGame {
     }
 
     reset() {
-        this.#board.forEach(row => row.fill(0));
+        this.#board.forEach(row => row.fill(PieceType.EMPTY));
         this.#gameOver = false;
         this.#spawnPiece();
     }
@@ -92,7 +92,7 @@ class TetrisGame {
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] === 0) continue;
+                if (shape[shapeRow][shapeCol] === PieceType.EMPTY) continue;
 
                 const boardRow = row + shapeRow;
                 const boardCol = col + shapeCol;
@@ -100,7 +100,7 @@ class TetrisGame {
                 if (!this.#isInBoard(boardRow, boardCol)) {
                     return false; // Out of bounds
                 }
-                if (this.#board[boardRow][boardCol] !== 0) {
+                if (this.#board[boardRow][boardCol] !== PieceType.EMPTY) {
                     return false; // Collision with existing piece
                 }
             }
@@ -110,11 +110,9 @@ class TetrisGame {
     }
 
     #spawnPiece() {
-        const piece = {
-            ...getRandomPiece(),
-            row: 0,
-            col: Math.floor((this.#board[0].length - piece.shape[0].length) / 2)
-        };
+        const piece = getRandomPiece();
+        piece.row = 0;
+        piece.col = Math.floor((this.#board[0].length - piece.shape[0].length) / 2);
         
         if (!this.#canPlacePiece(piece)) {
             this.#activePiece = null;
@@ -134,7 +132,7 @@ class TetrisGame {
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] !== 0) {
+                if (shape[shapeRow][shapeCol] !== PieceType.EMPTY) {
                     board[row + shapeRow][col + shapeCol] = piece.type;
                 }
             }
