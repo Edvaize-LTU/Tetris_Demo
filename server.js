@@ -38,6 +38,19 @@ io.on("connection", (socket) => {
     });
 
     socket.on("cellClick", (data) => {
+        // Validate the received data
+        if (!data) return;
+        const { row, col } = data;
+        if (
+            !Number.isInteger(row) ||
+            !Number.isInteger(col) ||
+            row < 0 || row >= ROWS ||
+            col < 0 || col >= COLS
+        ) {
+            console.error("Invalid cell coordinates");
+            return;
+        }
+
         console.log("Player", socket.id,
             "clicked cell at row", data.row, "col", data.col);
         board[data.row][data.col] = 1 - board[data.row][data.col];

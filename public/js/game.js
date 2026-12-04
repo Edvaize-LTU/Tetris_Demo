@@ -8,15 +8,10 @@ const COLS = 10;
 
 createBoard(ROWS, COLS);
 
-initNetwork((board) => {
-    renderBoard(board);
-});
+initNetwork(renderBoard);
 
 initUI(() => {
     requestStartGame(1);
 });
 
-initInput((row, col) => {
-    console.log("Cell clicked:", { row, col });
-    requestCellClick(row, col);
-});
+initInput(requestCellClick);
