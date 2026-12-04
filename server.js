@@ -13,12 +13,6 @@ const ROWS = 20;
 const COLS = 10;
 const game = new TetrisGame(ROWS, COLS);
 
-//Logical board representation initialization
-const board = Array.from(
-    { length: ROWS },
-    () => Array(COLS).fill(0)
-);
-
 io.on("connection", (socket) => {
     console.log("Client connected:", socket.id);
 

@@ -17,13 +17,13 @@ class TetrisGame {
         }
     }
 
-    getBoard() {
+    getBoardSnapshot() {
         const snapshot = this.#board.map(row => [...row]);
 
         const { row, col, shape } = this.#activePiece;
-        for (let i = 0; i < shape.length; i++) {
-            for (let j = 0; j < shape[i].length; j++) {
-                snapshot[row + i][col + j] = (shape[i][j] === 1) ? 1 : 0;
+        for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
+            for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
+                snapshot[row + shapeRow][col + shapeCol] = (shape[shapeRow][shapeCol] === 1) ? 1 : snapshot[row + shapeRow][col + shapeCol];
             }
         }
 
