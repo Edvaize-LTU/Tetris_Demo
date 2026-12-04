@@ -75,7 +75,7 @@ class PieceBag {
         if (this.#bag.length === 0) {
             this.#refillBag();
         }
-        return this.#bag.shift();
+        return structuredClone(this.#bag.shift()); // Return a deep copy to avoid mutation
     }
 
     reset() {
