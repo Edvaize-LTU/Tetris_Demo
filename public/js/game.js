@@ -5,11 +5,10 @@ import { initInput } from "./input.js";
 
 const ROWS = 20;
 const COLS = 10;
-let game_status = null;
 
 createBoard(ROWS, COLS);
 
-initNetwork(renderBoard, updateButtonStatus());
+initNetwork(renderBoard, updateButtonStatus);
 
 initUI(() => {
     requestStartGame(1);

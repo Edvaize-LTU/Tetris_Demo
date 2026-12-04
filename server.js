@@ -53,9 +53,10 @@ io.on("connection", (socket) => {
             if (game.gameOver) {
                 clearInterval(gameTimer);
                 gameTimer = null;
+
                 console.log("Game over");
 
-                io.emit("gameOver");
+                io.emit("statusUpdate", game.status);
             }
         }, 500);
     });

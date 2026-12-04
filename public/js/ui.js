@@ -23,5 +23,8 @@ export function updateButtonStatus(status) {
             startButton.disabled = false;
             startButton.textContent = "Play again";
             break;
+        default:
+            console.error("Unknown game status", status);
+            break;
     }
 }

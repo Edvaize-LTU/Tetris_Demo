@@ -19,6 +19,10 @@ class TetrisGame {
         );
     }
 
+    get status() {
+        return this.#status;
+    }
+
     get gameOver() {
         return this.#status === GameStatus.GAME_OVER;
     }
