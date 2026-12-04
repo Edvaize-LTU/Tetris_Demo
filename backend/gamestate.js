@@ -19,14 +19,7 @@ class TetrisGame {
         const snapshot = this.#board.map(row => [...row]);
         if (!this.#activePiece) return snapshot;
 
-        const { row, col, shape } = this.#activePiece;
-        for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
-            for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] === 1)
-                    snapshot[row + shapeRow][col + shapeCol] = 1;
-            }
-        }
-
+        this.#writePieceToBoard(snapshot, this.#activePiece);
         return snapshot;
     }
 
@@ -50,7 +43,7 @@ class TetrisGame {
                 return false;
         }
 
-        if (!this.#canPlacePiece(row, col, this.#activePiece)) {
+        if (!this.#canPlacePiece(this.#activePiece)) {
             return false;
         }
 
@@ -73,20 +66,13 @@ class TetrisGame {
         if (this.#gameOver) return false;
         if (!this.movePiece("down")) {
             this.#placePiece();
-            if (!this.#spawnPiece()) {
-                this.#gameOver = true;
-                return true; // Game over
-            }
+            this.#spawnPiece();
         }
         return true; // Game continues
     }
 
     reset() {
-        this.#board = Array.from(
-            {length: this.#board.length},
-            () => Array(this.#board[0].length).fill(0)
-        );
-
+        this.#board.forEach(row => row.fill(0));
         this.#activePiece = null;
         this.#gameOver = false;
         this.#spawnPiece();
@@ -101,8 +87,8 @@ class TetrisGame {
         );
     }
 
-    #canPlacePiece(row, col, piece) {
-        const { shape } = piece;
+    #canPlacePiece(piece) {
+        const { row, col, shape } = piece;
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
@@ -135,8 +121,9 @@ class TetrisGame {
             ]
         };
         
-        if (!this.#canPlacePiece(row, col, piece)) {
+        if (!this.#canPlacePiece(piece)) {
             this.#activePiece = null;
+            this.#gameOver = true;
             return false; // Game over
         }
         this.#activePiece = piece;
@@ -144,12 +131,16 @@ class TetrisGame {
     }
 
     #placePiece() {
-        const { row, col, shape } = this.#activePiece;
+        this.#writePieceToBoard(this.#board, this.#activePiece);
+    }
+
+    #writePieceToBoard(board, piece) {
+        const { row, col, shape } = piece;
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
                 if (shape[shapeRow][shapeCol] === 1) {
-                    this.#board[row + shapeRow][col + shapeCol] = 1;
+                    board[row + shapeRow][col + shapeCol] = 1;
                 }
             }
         }

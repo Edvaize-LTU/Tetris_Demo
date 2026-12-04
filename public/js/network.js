@@ -34,8 +34,6 @@ export function initNetwork(onBoardUpdate) {
 
     socket.on("gameOver", () => {
         console.log("Game over received from server");
-        // TODO: Implement game over handling
-        // onBoardUpdate(null); // Indicate game over to the UI
     });
 }
 

@@ -51,7 +51,7 @@ io.on("connection", (socket) => {
             if (game.gameOver) {
                 clearInterval(gameTimer);
                 gameTimer = null;
-                console.log("Game over for player", socket.id);
+                console.log("Game over");
 
                 io.emit("gameOver");
             }
