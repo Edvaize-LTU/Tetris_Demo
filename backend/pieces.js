@@ -13,7 +13,10 @@ const PIECES = [
     {
         type: PieceType.I,
         shape: [
-            [1, 1, 1, 1]
+            [0, 0, 0, 0],
+            [1, 1, 1, 1],
+            [0, 0, 0, 0],
+            [0, 0, 0, 0]
         ]
     },
     {
@@ -27,35 +30,40 @@ const PIECES = [
         type: PieceType.T,
         shape: [
             [0, 1, 0],
-            [1, 1, 1]
+            [1, 1, 1],
+            [0, 0, 0]
         ]
     },
     {
         type: PieceType.S,
         shape: [
             [0, 1, 1],
-            [1, 1, 0]
+            [1, 1, 0],
+            [0, 0, 0]
         ]
     },
     {
         type: PieceType.Z,
         shape: [
             [1, 1, 0],
-            [0, 1, 1]
+            [0, 1, 1],
+            [0, 0, 0]
         ]
     },
     {
         type: PieceType.J,
         shape: [
             [1, 0, 0],
-            [1, 1, 1]
+            [1, 1, 1],
+            [0, 0, 0]
         ]
     },
     {
         type: PieceType.L,
         shape: [
             [0, 0, 1],
-            [1, 1, 1]
+            [1, 1, 1],
+            [0, 0, 0]
         ]
     }
 ];
