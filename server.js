@@ -44,6 +44,7 @@ io.on("connection", (socket) => {
 
         if (!game.start()) return;
         io.emit("boardUpdate", game.getBoardSnapshot());
+        io.emit("statusUpdate", game.status);
 
         gameTimer = setInterval(() => {
             if (game.tick()) {
