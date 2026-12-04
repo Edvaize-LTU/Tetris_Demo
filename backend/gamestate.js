@@ -26,29 +26,27 @@ class TetrisGame {
     movePiece(direction) {
         if (!this.#activePiece) return false;
 
-        let { row, col } = this.#activePiece;
-
+        const newPosition = { ...this.#activePiece };
         switch (direction) {
             case "left":
-                col--;
+                newPosition.col--;
                 break;
             case "right":
-                col++;
+                newPosition.col++;
                 break;
             case "down":
-                row++;
+                newPosition.row++;
                 break;
             default:
                 console.error("Invalid direction:", direction);
                 return false;
         }
 
-        if (!this.#canPlacePiece(this.#activePiece)) {
+        if (!this.#canPlacePiece(newPosition)) {
             return false;
         }
 
-        this.#activePiece.row = row;
-        this.#activePiece.col = col;
+        this.#activePiece = newPosition;
         return true;
     }
 
