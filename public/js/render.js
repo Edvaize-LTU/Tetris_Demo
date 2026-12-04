@@ -24,7 +24,7 @@ export function renderBoard(board) {
     for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
             const cell = boardCells[row*cols+col];
-            cell.classList.toggle("filled", board[row][col] === 1);
+            cell.dataset.type = board[row][col];
         }
     }
 }

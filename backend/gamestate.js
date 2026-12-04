@@ -1,3 +1,5 @@
+const { getRandomPiece } = require("./pieces.js");
+
 class TetrisGame {
     #board;
     #activePiece;
@@ -98,7 +100,7 @@ class TetrisGame {
                 if (!this.#isInBoard(boardRow, boardCol)) {
                     return false; // Out of bounds
                 }
-                if (this.#board[boardRow][boardCol] === 1) {
+                if (this.#board[boardRow][boardCol] !== 0) {
                     return false; // Collision with existing piece
                 }
             }
@@ -108,15 +110,10 @@ class TetrisGame {
     }
 
     #spawnPiece() {
-        const row = 0;
-        const col = Math.floor(this.#board[0].length / 2) - 1;
         const piece = {
-            row: row,
-            col: col,
-            shape: [
-                [0, 1, 0],
-                [1, 1, 1]
-            ]
+            ...getRandomPiece(),
+            row: 0,
+            col: Math.floor((this.#board[0].length - piece.shape[0].length) / 2)
         };
         
         if (!this.#canPlacePiece(piece)) {
@@ -137,8 +134,8 @@ class TetrisGame {
 
         for (let shapeRow = 0; shapeRow < shape.length; shapeRow++) {
             for (let shapeCol = 0; shapeCol < shape[shapeRow].length; shapeCol++) {
-                if (shape[shapeRow][shapeCol] === 1) {
-                    board[row + shapeRow][col + shapeCol] = 1;
+                if (shape[shapeRow][shapeCol] !== 0) {
+                    board[row + shapeRow][col + shapeCol] = piece.type;
                 }
             }
         }

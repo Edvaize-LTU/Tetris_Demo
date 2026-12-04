@@ -1,0 +1,76 @@
+const PieceType = Object.freeze({
+    EMPTY: 0,
+    I: 1,
+    O: 2,
+    T: 3,
+    S: 4,
+    Z: 5,
+    J: 6,
+    L: 7
+});
+
+const PIECES = [
+    {
+        type: PieceType.I,
+        shape: [
+            [1, 1, 1, 1]
+        ]
+    },
+    {
+        type: PieceType.O,
+        shape: [
+            [1, 1],
+            [1, 1]
+        ]
+    },
+    {
+        type: PieceType.T,
+        shape: [
+            [0, 1, 0],
+            [1, 1, 1]
+        ]
+    },
+    {
+        type: PieceType.S,
+        shape: [
+            [0, 1, 1],
+            [1, 1, 0]
+        ]
+    },
+    {
+        type: PieceType.Z,
+        shape: [
+            [1, 1, 0],
+            [0, 1, 1]
+        ]
+    },
+    {
+        type: PieceType.J,
+        shape: [
+            [1, 0, 0],
+            [1, 1, 1]
+        ]
+    },
+    {
+        type: PieceType.L,
+        shape: [
+            [0, 0, 1],
+            [1, 1, 1]
+        ]
+    }
+];
+
+function getRandomPiece() {
+    const index = Math.floor(Math.random() * PIECES.length);
+    const piece = PIECES[index];
+    
+    return {
+        type: piece.type,
+        shape: piece.shape.map(row => [...row]) // Deep copy to avoid mutation
+    };
+}
+
+module.exports = {
+    PieceType,
+    getRandomPiece
+}

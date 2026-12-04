@@ -39,9 +39,26 @@ h1 {
     border: 1px solid #292d38;
 }
 
-.cell.filled {
+.cell[data-type="1"] {
+    background-color: #22d3ee;
+}
+.cell[data-type="2"] {
+    background-color: #facc15;
+}
+.cell[data-type="3"] {
     background-color: #a855f7;
-    border-color: #c084fc;
+}
+.cell[data-type="4"] {
+    background-color: #22c55e;
+}
+.cell[data-type="5"] {
+    background-color: #ef4444;
+}
+.cell[data-type="6"] {
+    background-color: #3b82f6;
+}
+.cell[data-type="7"] {
+    background-color: #f97316;
 }
 
 #startButton {
