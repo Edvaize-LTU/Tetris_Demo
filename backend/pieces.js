@@ -68,14 +68,29 @@ const PIECES = [
     }
 ];
 
-function getRandomPiece() {
-    const index = Math.floor(Math.random() * PIECES.length);
-    const piece = PIECES[index];
+class PieceBag {
+    #bag = [];
 
-    return {
-        type: piece.type,
-        shape: piece.shape.map(row => [...row]) // Deep copy to avoid mutation
-    };
+    next() {
+        if (this.#bag.length === 0) {
+            this.#refillBag();
+        }
+        return this.#bag.shift();
+    }
+
+    reset() {
+        this.#bag =[];
+    }
+
+    #refillBag() {
+        this.#bag = [...PIECES];
+
+        for (let i = this.#bag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [this.#bag[i], this.#bag[j]] = [this.#bag[j], this.#bag[i]];
+        }
+    }
 }
 
 function rotateShape(shape) {
@@ -94,6 +109,6 @@ function rotateShape(shape) {
 
 module.exports = {
     PieceType,
-    getRandomPiece,
+    PieceBag,
     rotateShape
 }

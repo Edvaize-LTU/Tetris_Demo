@@ -1,8 +1,9 @@
-const { PieceType, getRandomPiece, rotateShape } = require("./pieces.js");
+const { PieceType, PieceBag, rotateShape } = require("./pieces.js");
 
 class TetrisGame {
     #board;
     #activePiece;
+    #pieceBag = new PieceBag();
     #gameOver = false;
 
     constructor(rows, cols) {
@@ -78,6 +79,7 @@ class TetrisGame {
     reset() {
         this.#board.forEach(row => row.fill(PieceType.EMPTY));
         this.#gameOver = false;
+        this.#pieceBag.reset();
         this.#spawnPiece();
     }
 
@@ -113,7 +115,7 @@ class TetrisGame {
     }
 
     #spawnPiece() {
-        const piece = getRandomPiece();
+        const piece = this.#pieceBag.next();
         piece.row = 0;
         piece.col = Math.floor((this.#board[0].length - piece.shape[0].length) / 2);
         
