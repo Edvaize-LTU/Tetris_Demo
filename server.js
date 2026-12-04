@@ -21,7 +21,7 @@ io.on("connection", (socket) => {
         playerId: socket.id
     });
 
-    socket.emit("boardUpdate", game.getBoard());
+    socket.emit("boardUpdate", game.getBoardSnapshot());
 
     socket.on("startGame", (data) => {
         if (!data) return;
@@ -50,7 +50,7 @@ io.on("connection", (socket) => {
         console.log("Player", socket.id,
             "clicked cell at row", row, "col", col);
 
-        io.emit("boardUpdate", game.getBoard());
+        io.emit("boardUpdate", game.getBoardSnapshot());
     });
 });
 
