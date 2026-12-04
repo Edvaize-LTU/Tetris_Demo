@@ -153,12 +153,13 @@ class TetrisGame {
 
         rowsCleared = ROWS - filteredBoard.length;
 
-        for (let i = 0; i < rowsCleared; i++) {
-            filteredBoard.unshift(Array(COLS).fill(PieceType.EMPTY));
-        }
+        const emptyRows = Array.from(
+            { length: rowsCleared },
+            () => Array(COLS).fill(PieceType.EMPTY)
+        )
+        this.#board.unshift(...emptyRows)
 
         this.#board = filteredBoard;
-
         return rowsCleared;
     }
 }
