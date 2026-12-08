@@ -28,3 +28,8 @@ export function updateButtonStatus(status) {
             break;
     }
 }
+
+export function updateScore(score) {
+    const scoreValue = document.getElementById("scoreValue");
+    scoreValue.textContent = score;
+}

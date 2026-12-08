@@ -6,11 +6,14 @@ const GameStatus = Object.freeze({
     GAME_OVER: "gameOver"
 });
 
+const LINE_SCORES = Object.freeze([0, 100, 300, 500, 800]);
+
 class TetrisGame {
     #board;
     #activePiece = null;
     #pieceBag = new PieceBag();
     #status = GameStatus.IDLE;
+    #score = 0;
 
     constructor(rows, cols) {
         this.#board = Array.from(
@@ -29,6 +32,10 @@ class TetrisGame {
 
     get isRunning() {
         return this.#status === GameStatus.RUNNING;
+    }
+
+    get score() {
+        return this.#score;
     }
 
     getBoardSnapshot() {
@@ -86,7 +93,8 @@ class TetrisGame {
         if (!this.isRunning) return false;
         if (!this.movePiece("down")) {
             this.#placePiece();
-            this.#clearFullRows();
+            const linesCleared = this.#clearFullRows();
+            this.#score += LINE_SCORES[linesCleared];
             this.#spawnPiece();
         }
         return true;
@@ -97,6 +105,7 @@ class TetrisGame {
             return false;
         }
 
+        this.#score = 0;
         this.#board.forEach(row => row.fill(PieceType.EMPTY));
         this.#pieceBag.reset();
 

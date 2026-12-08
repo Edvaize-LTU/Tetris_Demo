@@ -1,5 +1,5 @@
 import { initNetwork, requestStartGame, requestMovement, requestRotation } from "./network.js";
-import { initUI, updateButtonStatus } from "./ui.js";
+import { initUI, updateButtonStatus, updateScore } from "./ui.js";
 import { createBoard, renderBoard } from "./render.js";
 import { initInput } from "./input.js";
 
@@ -8,7 +8,7 @@ const COLS = 10;
 
 createBoard(ROWS, COLS);
 
-initNetwork(renderBoard, updateButtonStatus);
+initNetwork(renderBoard, updateButtonStatus, updateScore);
 
 initUI(() => {
     requestStartGame(1);

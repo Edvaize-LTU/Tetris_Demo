@@ -89,3 +89,29 @@ h1 {
 #startButton:active {
     background-color: #7e22ce;
 }
+
+#scoreContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 24px;
+    margin: 0 auto 15px;
+    width: 160px;
+    background-color: #20232c;
+    border: 1px solid #383b46;
+    border-radius: 8px;
+}
+
+#scoreLabel {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+#scoreValue {
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: white;
+}
