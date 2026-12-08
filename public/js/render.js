@@ -27,3 +27,28 @@ export function renderBoard(board) {
         }
     }
 }
+
+//Render the next piece grid
+
+export function renderNextPiece(piece) {
+    const grid = document.getElementById("nextPieceGrid");
+
+    grid.replaceChildren();
+
+    if (!piece) return;
+
+    const cols = piece.shape[0].length;
+
+    grid.style.gridTemplateColumns = `repeat(${cols}), 22px`;
+
+    for (const row of piece.shape) {
+        for (const value of row) {
+            const cell = document.createElement("div");
+            
+            cell.classList.add("cell");
+            cell.dataset.type = value === 1 ? piece.type : 0;
+
+            grid.appendChild(cell);
+        }
+    }
+}

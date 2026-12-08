@@ -7,7 +7,7 @@ function getSocket() {
     return socket;
 }
 
-export function initNetwork(onBoardUpdate, onStatusUpdate, onScoreUpdate) {
+export function initNetwork(onBoardUpdate, onStatusUpdate, onScoreUpdate, onNextPieceUpdate) {
     if (socket) {
         throw new Error("Network already initialized");
     }
@@ -43,6 +43,10 @@ export function initNetwork(onBoardUpdate, onStatusUpdate, onScoreUpdate) {
     socket.on("scoreUpdate", (score) => {
         onScoreUpdate(score);
     })
+
+    socket.on("nextPieceUpdate", (nextPiece) => {
+        onNextPieceUpdate(nextPiece);
+    });
 }
 
 export function requestStartGame(difficulty) {

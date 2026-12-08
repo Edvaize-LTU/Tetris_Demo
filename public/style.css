@@ -115,3 +115,44 @@ h1 {
     font-variant-numeric: tabular-nums;
     color: white;
 }
+
+#gameArea {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+#nextPieceContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#nextPieceLabel {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+#nextPiecePanel {
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-content: center;
+    background-color: #20232c;
+    border: 1px solid #383b46;
+    border-radius: 8px;
+}
+
+#nextPieceGrid {
+    display: grid;
+    grid-auto-rows: 22px;
+}
+
+#nextPieceGrid .cell {
+    width: 22px;
+    height: 22px;
+    box-sizing: border-box;
+}

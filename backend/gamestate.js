@@ -38,6 +38,10 @@ class TetrisGame {
         return this.#score;
     }
 
+    get nextPiece() {
+        return this.isRunning ? this.#pieceBag.peek() : null;
+    }
+
     getBoardSnapshot() {
         const snapshot = this.#board.map(row => [...row]);
         if (!this.#activePiece) return snapshot;

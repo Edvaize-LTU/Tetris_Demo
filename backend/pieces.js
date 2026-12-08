@@ -78,6 +78,14 @@ class PieceBag {
         return structuredClone(this.#bag.shift()); // Return a deep copy to avoid mutation
     }
 
+    peek() {
+        if (this.#bag.length === 0) {
+            this.#refillBag;
+        }
+
+        return structuredClone(this.#bag[0]); // Return a deep copy without removing it from the bag
+    }
+
     reset() {
         this.#bag =[];
     }

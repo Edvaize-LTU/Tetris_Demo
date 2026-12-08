@@ -29,6 +29,7 @@ io.on("connection", (socket) => {
     console.log("Game Status:", game.status);
 
     socket.emit("scoreUpdate", game.score);
+    socket.emit("nextPieceUpdate", game.nextPiece);
 
 
     socket.on("startGame", (data) => {
@@ -54,6 +55,9 @@ io.on("connection", (socket) => {
         const previousScore = game.score;
         io.emit("scoreUpdate", game.score);
 
+        const previousNextType = game.nextPiece?.type;
+        io.emit("nextPieceUpdate", game.nextPiece);
+
         gameTimer = setInterval(() => {
             if (game.tick()) {
                 io.emit("boardUpdate", game.getBoardSnapshot());
@@ -61,6 +65,10 @@ io.on("connection", (socket) => {
             if (previousScore !== game.score) {
                 io.emit("scoreUpdate", game.score);
             }
+            if (previousNextType !== game.nextPiece?.type) {
+                io.emit("nextPieceUpdate", game.nextPiece);
+            }
+
 
             if (game.gameOver) {
                 clearInterval(gameTimer);
