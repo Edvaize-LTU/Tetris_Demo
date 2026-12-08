@@ -80,7 +80,7 @@ class PieceBag {
 
     peek() {
         if (this.#bag.length === 0) {
-            this.#refillBag;
+            this.#refillBag();
         }
 
         return structuredClone(this.#bag[0]); // Return a deep copy without removing it from the bag
