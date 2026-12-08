@@ -39,7 +39,7 @@ export function renderNextPiece(piece) {
 
     const cols = piece.shape[0].length;
 
-    grid.style.gridTemplateColumns = `repeat(${cols}), 22px`;
+    grid.style.gridTemplateColumns = `repeat(${cols}, 22px)`;
 
     for (const row of piece.shape) {
         for (const value of row) {
