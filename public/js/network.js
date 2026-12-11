@@ -28,7 +28,6 @@ export function initNetwork(onBoardUpdate, onStatusUpdate, onScoreUpdate, onNext
     });
 
     socket.on("boardUpdate", (board) => {
-        console.log("Received board update:", board);
         onBoardUpdate(board);
     });
 
@@ -55,10 +54,10 @@ export function requestStartGame(difficulty) {
 
 export function requestMovement(direction) {
     getSocket().emit("movePiece", { direction });
-    console.log("Sent movement request:", { direction });
+    //console.log("Sent movement request:", { direction });
 }
 
 export function requestRotation() {
     getSocket().emit("rotatePiece");
-    console.log("Sent rotation request");
+    //console.log("Sent rotation request");
 }
